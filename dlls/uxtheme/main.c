@@ -24,57 +24,25 @@
 
 #include "windef.h"
 #include "winbase.h"
-#include "winuser.h"
-#include "wingdi.h"
-#include "uxtheme.h"
+#include "uxthemedll.h"
 
 #include "wine/debug.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(uxtheme);
 
+/***********************************************************************/
+
 /* For the moment, do nothing here. */
 BOOL WINAPI DllMain(HINSTANCE hInstDLL, DWORD fdwReason, LPVOID lpv)
 {
+    TRACE("%p 0x%lx %p: stub\n", hInstDLL, fdwReason, lpv);
     switch(fdwReason) {
         case DLL_PROCESS_ATTACH:
             DisableThreadLibraryCalls(hInstDLL);
-	    break;
-	case DLL_PROCESS_DETACH:
-	    break;
+            UXTHEME_InitSystem();
+            break;
+        case DLL_PROCESS_DETACH:
+            break;
     }
     return TRUE;
-}
-
-BOOL WINAPI IsAppThemed(void)
-{
-    FIXME("\n");
-    return FALSE;
-}
-
-BOOL WINAPI IsThemeActive(void)
-{
-    FIXME("\n");
-    return FALSE;
-}
-
-HRESULT WINAPI EnableThemeDialogTexture(HWND hwnd, DWORD dwFlags) {
-    FIXME("%p 0x%08lx\n", hwnd, dwFlags);
-    return ERROR_CALL_NOT_IMPLEMENTED;
-}
-
-HRESULT WINAPI EnableTheming(BOOL fEnable) {
-    FIXME("%d\n", fEnable);
-    return ERROR_CALL_NOT_IMPLEMENTED;
-}
-
-HTHEME WINAPI OpenThemeData(HWND hwnd, LPCWSTR pszClassList) {
-    FIXME("%p %s\n", hwnd, debugstr_w(pszClassList));
-    return NULL;
-}
-
-HRESULT WINAPI SetWindowTheme(HWND hwnd, LPCWSTR pszSubAppName,
-                              LPCWSTR pszSubIdList) {
-    FIXME("%p %s %s\n", hwnd, debugstr_w(pszSubAppName),
-          debugstr_w(pszSubIdList));
-    return ERROR_CALL_NOT_IMPLEMENTED;
 }
