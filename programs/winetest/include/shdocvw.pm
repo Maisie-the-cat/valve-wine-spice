@@ -16,8 +16,8 @@ my $module_declarations = {
     "DllGetClassObject" => ["long",  ["ptr", "ptr", "ptr"]],
     "DllGetVersion" => ["long",  ["ptr"]],
     "DllInstall" => ["long",  ["long", "wstr"]],
-    "DllRegisterServer" => ["long",  []],
-    "DllUnregisterServer" => ["long",  []]
+    "DllRegisterServer" => ["long",  ["undef"]],
+    "DllUnregisterServer" => ["long",  ["undef"]]
 };
 
 &wine::declare("shdocvw",%$module_declarations);
