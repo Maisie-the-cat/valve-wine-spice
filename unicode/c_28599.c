@@ -1,4 +1,4 @@
-/* code page 28599 (ISO 8859-9 Latin 5) */
+/* code page 28599 (ISO 8859-9 Latin 5 (Turkish)) */
 /* generated from ftp.unicode.org/Public/MAPPINGS/ISO8859/8859-9.TXT */
 /* DO NOT EDIT!! */
 
@@ -643,7 +643,7 @@ static const unsigned short uni2cp_high[256] =
 
 const struct sbcs_table cptable_28599 =
 {
-    { 28599, 1, 0x003f, 0x003f, "ISO 8859-9 Latin 5" },
+    { 28599, 1, 0x003f, 0x003f, "ISO 8859-9 Latin 5 (Turkish)" },
     cp2uni,
     uni2cp_low,
     uni2cp_high
