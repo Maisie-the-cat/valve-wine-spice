@@ -24,5 +24,6 @@
 #include "mpr_De.rc"
 #include "mpr_En.rc"
 #include "mpr_Es.rc"
+#include "mpr_It.rc"
 #include "mpr_Ja.rc"
 #include "mpr_Pt.rc"
