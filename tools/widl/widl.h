@@ -38,11 +38,14 @@ extern int debuglevel;
 
 extern int win32;
 extern int pedantic;
+extern int do_everything;
 extern int header_only;
+extern int typelib_only;
 extern int compat_icom;
 
 extern char *input_name;
 extern char *header_name;
+extern char *typelib_name;
 extern char *proxy_name;
 extern char *proxy_token;
 extern time_t now;
@@ -51,6 +54,5 @@ extern int line_number;
 extern int char_number;
 
 extern FILE* header;
-extern FILE* proxy;
 
 #endif
