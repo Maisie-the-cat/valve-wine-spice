@@ -28,5 +28,6 @@
 #include <lmwksta.h>
 #include <lmapibuf.h>
 #include <lmstats.h>
+#include <lmjoin.h>
 
 #endif
