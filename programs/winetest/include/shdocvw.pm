@@ -13,11 +13,11 @@ use vars qw(@ISA @EXPORT @EXPORT_OK);
 
 my $module_declarations = {
     "DllCanUnloadNow" => ["long",  []],
+    "DllGetClassObject" => ["long",  ["ptr", "ptr", "ptr"]],
     "DllGetVersion" => ["long",  ["ptr"]],
     "DllInstall" => ["long",  ["long", "wstr"]],
-    "DllRegisterServer" => ["long",  ["undef"]],
-    "DllUnregisterServer" => ["long",  ["undef"]],
-    "DllGetClassObject" => ["long",  ["ptr", "ptr", "ptr"]]
+    "DllRegisterServer" => ["long",  []],
+    "DllUnregisterServer" => ["long",  []]
 };
 
 &wine::declare("shdocvw",%$module_declarations);
