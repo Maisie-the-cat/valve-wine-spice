@@ -4,7 +4,7 @@ SRCDIR    = @srcdir@
 VPATH     = @srcdir@
 MODULE    = kernel32
 SOVERSION = 1.0
-ALTNAMES  = wow32 comm kernel system toolhelp wprocs
+ALTNAMES  = comm kernel system toolhelp wprocs
 
 C_SRCS = \
 	kernel_main.c

@@ -1,0 +1,11 @@
+TOPSRCDIR = @top_srcdir@
+TOPOBJDIR = ../..
+SRCDIR    = @srcdir@
+VPATH     = @srcdir@
+MODULE    = dplay
+SOVERSION = 1.0
+
+@MAKE_DLL_RULES@
+
+### Dependencies:
+

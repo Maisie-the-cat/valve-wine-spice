@@ -1,0 +1,13 @@
+TOPSRCDIR = @top_srcdir@
+TOPOBJDIR = ../..
+SRCDIR    = @srcdir@
+VPATH     = @srcdir@
+MODULE    = wsock32
+SOVERSION = 1.0
+IMPORTS   = ws2_32
+
+C_SRCS = socket.c
+
+@MAKE_DLL_RULES@
+
+### Dependencies:
