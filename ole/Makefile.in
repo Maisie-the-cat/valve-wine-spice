@@ -6,38 +6,8 @@ VPATH     = @srcdir@
 MODULE    = ole
 
 C_SRCS = \
-	antimoniker.c \
-	bindctx.c \
-	clipboard.c\
-	compobj.c \
-	compositemoniker.c \
-	datacache.c \
-	defaulthandler.c \
-	filemoniker.c \
 	guid.c \
-	hglobalstream.c \
-	ifs.c \
-	itemmoniker.c \
-	memlockbytes.c \
-	moniker.c \
-	ole2.c \
-	ole2disp.c \
-	ole2nls.c \
-	ole2stubs.c \
-	oleaut32.c \
-	olecli.c \
-	oledlg.c \
-	olefont.c \
-	oleobj.c \
-	olesvr.c \
-	parsedt.c \
-	safearray.c \
-	stg_bigblockfile.c \
-	stg_stream.c \
-	storage.c \
-	storage32.c \
-	typelib.c \
-	variant.c
+	ole2nls.c 
 
 all: $(MODULE).o
 
