@@ -1,6 +1,6 @@
 /* IDirectMusicBand Implementation
  *
- * Copyright (C) 2003 Rok Mandeljc
+ * Copyright (C) 2003-2004 Rok Mandeljc
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,47 +17,51 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
-#include <stdarg.h>
-
-#include "windef.h"
-#include "winbase.h"
-#include "winuser.h"
-#include "wingdi.h"
-#include "wine/debug.h"
-
 #include "dmband_private.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(dmband);
 WINE_DECLARE_DEBUG_CHANNEL(dmfile);
 
+const GUID IID_IDirectMusicBandPRIVATE = {0xda54db81,0x837d,0x11d1,{0x86,0xbc,0x00,0xc0,0x4f,0xbf,0x8f,0xef}};
+
 /*****************************************************************************
  * IDirectMusicBandImpl implementation
  */
-/* IDirectMusicBand IUnknown part: */
-HRESULT WINAPI IDirectMusicBandImpl_QueryInterface (LPDIRECTMUSICBAND iface, REFIID riid, LPVOID *ppobj)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
-
-	if (IsEqualGUID(riid, &IID_IUnknown) || 
-	    IsEqualGUID(riid, &IID_IDirectMusicBand)) {
-		IDirectMusicBandImpl_AddRef(iface);
-		*ppobj = This;
+/* IDirectMusicBandImpl IUnknown part: */
+HRESULT WINAPI IDirectMusicBandImpl_IUnknown_QueryInterface (LPUNKNOWN iface, REFIID riid, LPVOID *ppobj) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, UnknownVtbl, iface);
+	
+	TRACE("(%p, %s, %p)\n", This, debugstr_guid(riid), ppobj);
+	if (IsEqualIID (riid, &IID_IUnknown)) {
+		*ppobj = (LPVOID)&This->UnknownVtbl;
+		IDirectMusicBandImpl_IUnknown_AddRef ((LPUNKNOWN)&This->UnknownVtbl);
+		return S_OK;	
+	} else if (IsEqualIID (riid, &IID_IDirectMusicBand)) {
+		*ppobj = (LPVOID)&This->BandVtbl;
+		IDirectMusicBandImpl_IDirectMusicBand_AddRef ((LPDIRECTMUSICBAND)&This->BandVtbl);
+		return S_OK;
+	} else if (IsEqualIID (riid, &IID_IDirectMusicObject)) {
+		*ppobj = (LPVOID)&This->ObjectVtbl;
+		IDirectMusicBandImpl_IDirectMusicObject_AddRef ((LPDIRECTMUSICOBJECT)&This->ObjectVtbl);		
+		return S_OK;
+	} else if (IsEqualIID (riid, &IID_IPersistStream)) {
+		*ppobj = (LPVOID)&This->PersistStreamVtbl;
+		IDirectMusicBandImpl_IPersistStream_AddRef ((LPPERSISTSTREAM)&This->PersistStreamVtbl);		
 		return S_OK;
 	}
+	
 	WARN("(%p)->(%s,%p),not found\n", This, debugstr_guid(riid), ppobj);
 	return E_NOINTERFACE;
 }
 
-ULONG WINAPI IDirectMusicBandImpl_AddRef (LPDIRECTMUSICBAND iface)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
+ULONG WINAPI IDirectMusicBandImpl_IUnknown_AddRef (LPUNKNOWN iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, UnknownVtbl, iface);
 	TRACE("(%p) : AddRef from %ld\n", This, This->ref);
 	return ++(This->ref);
 }
 
-ULONG WINAPI IDirectMusicBandImpl_Release (LPDIRECTMUSICBAND iface)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
+ULONG WINAPI IDirectMusicBandImpl_IUnknown_Release (LPUNKNOWN iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, UnknownVtbl, iface);
 	ULONG ref = --This->ref;
 	TRACE("(%p) : ReleaseRef to %ld\n", This, This->ref);
 	if (ref == 0) {
@@ -66,611 +70,348 @@ ULONG WINAPI IDirectMusicBandImpl_Release (LPDIRECTMUSICBAND iface)
 	return ref;
 }
 
-/* IDirectMusicBand IDirectMusicBand part: */
-HRESULT WINAPI IDirectMusicBandImpl_CreateSegment (LPDIRECTMUSICBAND iface, IDirectMusicSegment** ppSegment)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
+ICOM_VTABLE(IUnknown) DirectMusicBand_Unknown_Vtbl = {
+    ICOM_MSVTABLE_COMPAT_DummyRTTIVALUE
+	IDirectMusicBandImpl_IUnknown_QueryInterface,
+	IDirectMusicBandImpl_IUnknown_AddRef,
+	IDirectMusicBandImpl_IUnknown_Release
+};
 
+/* IDirectMusicBandImpl IDirectMusicBand part: */
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicBand_QueryInterface (LPDIRECTMUSICBAND iface, REFIID riid, LPVOID *ppobj) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_QueryInterface ((LPUNKNOWN)&This->UnknownVtbl, riid, ppobj);
+}
+
+ULONG WINAPI IDirectMusicBandImpl_IDirectMusicBand_AddRef (LPDIRECTMUSICBAND iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_AddRef ((LPUNKNOWN)&This->UnknownVtbl);
+}
+
+ULONG WINAPI IDirectMusicBandImpl_IDirectMusicBand_Release (LPDIRECTMUSICBAND iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_Release ((LPUNKNOWN)&This->UnknownVtbl);
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicBand_CreateSegment (LPDIRECTMUSICBAND iface, IDirectMusicSegment** ppSegment) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
 	FIXME("(%p, %p): stub\n", This, ppSegment);
-
 	return S_OK;
 }
 
-HRESULT WINAPI IDirectMusicBandImpl_Download (LPDIRECTMUSICBAND iface, IDirectMusicPerformance* pPerformance)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
-
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicBand_Download (LPDIRECTMUSICBAND iface, IDirectMusicPerformance* pPerformance) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
 	FIXME("(%p, %p): stub\n", This, pPerformance);
-
 	return S_OK;
 }
 
-HRESULT WINAPI IDirectMusicBandImpl_Unload (LPDIRECTMUSICBAND iface, IDirectMusicPerformance* pPerformance)
-{
-	ICOM_THIS(IDirectMusicBandImpl,iface);
-
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicBand_Unload (LPDIRECTMUSICBAND iface, IDirectMusicPerformance* pPerformance) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, BandVtbl, iface);
 	FIXME("(%p, %p): stub\n", This, pPerformance);
-
 	return S_OK;
 }
 
-ICOM_VTABLE(IDirectMusicBand) DirectMusicBand_Vtbl =
-{
+ICOM_VTABLE(IDirectMusicBand) DirectMusicBand_Band_Vtbl = {
     ICOM_MSVTABLE_COMPAT_DummyRTTIVALUE
-	IDirectMusicBandImpl_QueryInterface,
-	IDirectMusicBandImpl_AddRef,
-	IDirectMusicBandImpl_Release,
-	IDirectMusicBandImpl_CreateSegment,
-	IDirectMusicBandImpl_Download,
-	IDirectMusicBandImpl_Unload
+	IDirectMusicBandImpl_IDirectMusicBand_QueryInterface,
+	IDirectMusicBandImpl_IDirectMusicBand_AddRef,
+	IDirectMusicBandImpl_IDirectMusicBand_Release,
+	IDirectMusicBandImpl_IDirectMusicBand_CreateSegment,
+	IDirectMusicBandImpl_IDirectMusicBand_Download,
+	IDirectMusicBandImpl_IDirectMusicBand_Unload
 };
 
-/* for ClassFactory */
-HRESULT WINAPI DMUSIC_CreateDirectMusicBand (LPCGUID lpcGUID, LPDIRECTMUSICBAND* ppDMBand, LPUNKNOWN pUnkOuter)
-{
-	IDirectMusicBandImpl* dmband;
-	
-	if (IsEqualGUID (lpcGUID, &IID_IDirectMusicBand)) {
-		dmband = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(IDirectMusicBandImpl));
-		if (NULL == dmband) {
-			*ppDMBand = (LPDIRECTMUSICBAND) NULL;
-			return E_OUTOFMEMORY;
-		}
-		dmband->lpVtbl = &DirectMusicBand_Vtbl;
-		dmband->ref = 1;
-		list_init (&dmband->Instruments);
-		*ppDMBand = (LPDIRECTMUSICBAND) dmband;
-		return S_OK;
-	}
-	WARN("No interface found\n");
-	
-	return E_NOINTERFACE;
+/* IDirectMusicBandImpl IDirectMusicObject part: */
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicObject_QueryInterface (LPDIRECTMUSICOBJECT iface, REFIID riid, LPVOID *ppobj) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, ObjectVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_QueryInterface ((LPUNKNOWN)&This->UnknownVtbl, riid, ppobj);
 }
 
-/*****************************************************************************
- * IDirectMusicBandObject implementation
- */
-/* IDirectMusicBandObject IUnknown part: */
-HRESULT WINAPI IDirectMusicBandObject_QueryInterface (LPDIRECTMUSICOBJECT iface, REFIID riid, LPVOID *ppobj)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-
-	if (IsEqualGUID (riid, &IID_IUnknown) 
-		|| IsEqualGUID(riid, &IID_IDirectMusicObject)) {
-		IDirectMusicBandObject_AddRef(iface);
-		*ppobj = This;
-		return S_OK;
-	} else if (IsEqualGUID (riid, &IID_IPersistStream)) {
-		IPersistStream_AddRef ((LPPERSISTSTREAM)This->pStream);
-		*ppobj = (LPPERSISTSTREAM)This->pStream;
-		return S_OK;
-	} else if (IsEqualGUID (riid, &IID_IDirectMusicBand)) {
-		IDirectMusicBand_AddRef ((LPDIRECTMUSICBAND)This->pBand);
-		*ppobj = (LPDIRECTMUSICBAND)This->pBand;
-		return S_OK;
-	}
-	WARN("(%p)->(%s,%p),not found\n",This,debugstr_guid(riid),ppobj);
-	return E_NOINTERFACE;
+ULONG WINAPI IDirectMusicBandImpl_IDirectMusicObject_AddRef (LPDIRECTMUSICOBJECT iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, ObjectVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_AddRef ((LPUNKNOWN)&This->UnknownVtbl);
 }
 
-ULONG WINAPI IDirectMusicBandObject_AddRef (LPDIRECTMUSICOBJECT iface)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-	TRACE("(%p) : AddRef from %ld\n", This, This->ref);
-	return ++(This->ref);
+ULONG WINAPI IDirectMusicBandImpl_IDirectMusicObject_Release (LPDIRECTMUSICOBJECT iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, ObjectVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_Release ((LPUNKNOWN)&This->UnknownVtbl);
 }
 
-ULONG WINAPI IDirectMusicBandObject_Release (LPDIRECTMUSICOBJECT iface)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-	ULONG ref = --This->ref;
-	TRACE("(%p) : ReleaseRef to %ld\n", This, This->ref);
-	if (ref == 0)
-	{
-		HeapFree(GetProcessHeap(), 0, This);
-	}
-	return ref;
-}
-
-/* IDirectMusicBandObject IDirectMusicObject part: */
-HRESULT WINAPI IDirectMusicBandObject_GetDescriptor (LPDIRECTMUSICOBJECT iface, LPDMUS_OBJECTDESC pDesc)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicObject_GetDescriptor (LPDIRECTMUSICOBJECT iface, LPDMUS_OBJECTDESC pDesc) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, ObjectVtbl, iface);
 	TRACE("(%p, %p)\n", This, pDesc);
-	pDesc = This->pDesc;
-	
+	/* I think we shouldn't return pointer here since then values can be changed; it'd be a mess */
+	memcpy (pDesc, This->pDesc, This->pDesc->dwSize);
 	return S_OK;
 }
 
-HRESULT WINAPI IDirectMusicBandObject_SetDescriptor (LPDIRECTMUSICOBJECT iface, LPDMUS_OBJECTDESC pDesc)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-
-	TRACE("(%p, %p)\n", This, pDesc);
-	This->pDesc = pDesc;
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicObject_SetDescriptor (LPDIRECTMUSICOBJECT iface, LPDMUS_OBJECTDESC pDesc) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, ObjectVtbl, iface);
+	TRACE("(%p, %p): setting descriptor:\n", This, pDesc);
+	if (TRACE_ON(dmband)) {
+		DMUSIC_dump_DMUS_OBJECTDESC (pDesc);
+	}
+	
+	/* According to MSDN, we should copy only given values, not whole struct */	
+	if (pDesc->dwValidData & DMUS_OBJ_OBJECT)
+		memcpy (&This->pDesc->guidObject, &pDesc->guidObject, sizeof (pDesc->guidObject));
+	if (pDesc->dwValidData & DMUS_OBJ_CLASS)
+		memcpy (&This->pDesc->guidClass, &pDesc->guidClass, sizeof (pDesc->guidClass));		
+	if (pDesc->dwValidData & DMUS_OBJ_NAME)
+		strncpyW (This->pDesc->wszName, pDesc->wszName, DMUS_MAX_NAME);
+	if (pDesc->dwValidData & DMUS_OBJ_CATEGORY)
+		strncpyW (This->pDesc->wszCategory, pDesc->wszCategory, DMUS_MAX_CATEGORY);		
+	if (pDesc->dwValidData & DMUS_OBJ_FILENAME)
+		strncpyW (This->pDesc->wszFileName, pDesc->wszFileName, DMUS_MAX_FILENAME);		
+	if (pDesc->dwValidData & DMUS_OBJ_VERSION)
+		memcpy (&This->pDesc->vVersion, &pDesc->vVersion, sizeof (pDesc->vVersion));				
+	if (pDesc->dwValidData & DMUS_OBJ_DATE)
+		memcpy (&This->pDesc->ftDate, &pDesc->ftDate, sizeof (pDesc->ftDate));				
+	if (pDesc->dwValidData & DMUS_OBJ_MEMORY) {
+		memcpy (&This->pDesc->llMemLength, &pDesc->llMemLength, sizeof (pDesc->llMemLength));				
+		memcpy (This->pDesc->pbMemData, pDesc->pbMemData, sizeof (pDesc->pbMemData));
+	}
+	if (pDesc->dwValidData & DMUS_OBJ_STREAM) {
+		/* according to MSDN, we copy the stream */
+		IStream_Clone (pDesc->pStream, &This->pDesc->pStream);	
+	}
+	
+	/* add new flags */
+	This->pDesc->dwValidData |= pDesc->dwValidData;
 
 	return S_OK;
 }
 
-HRESULT WINAPI IDirectMusicBandObject_ParseDescriptor (LPDIRECTMUSICOBJECT iface, LPSTREAM pStream, LPDMUS_OBJECTDESC pDesc)
-{
-	ICOM_THIS(IDirectMusicBandObject,iface);
-
-	FIXME("(%p, %p, %p): stub\n", This, pStream, pDesc);
-
-	return S_OK;
-}
-
-ICOM_VTABLE(IDirectMusicObject) DirectMusicBandObject_Vtbl =
-{
-    ICOM_MSVTABLE_COMPAT_DummyRTTIVALUE
-	IDirectMusicBandObject_QueryInterface,
-	IDirectMusicBandObject_AddRef,
-	IDirectMusicBandObject_Release,
-	IDirectMusicBandObject_GetDescriptor,
-	IDirectMusicBandObject_SetDescriptor,
-	IDirectMusicBandObject_ParseDescriptor
-};
-
-/* for ClassFactory */
-HRESULT WINAPI DMUSIC_CreateDirectMusicBandObject (LPCGUID lpcGUID, LPDIRECTMUSICOBJECT* ppObject, LPUNKNOWN pUnkOuter)
-{
-	IDirectMusicBandObject *obj;
-	
-	TRACE("(%p,%p,%p)\n", lpcGUID, ppObject, pUnkOuter);
-	if (IsEqualGUID (lpcGUID, &IID_IDirectMusicObject)) {
-		obj = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(IDirectMusicBandObject));
-		if (NULL == obj) {
-			*ppObject = (LPDIRECTMUSICOBJECT) NULL;
-			return E_OUTOFMEMORY;
-		}
-		obj->lpVtbl = &DirectMusicBandObject_Vtbl;
-		obj->ref = 1;
-		/* prepare IPersistStream */
-		obj->pStream = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, sizeof(IDirectMusicBandObjectStream));
-		obj->pStream->lpVtbl = &DirectMusicBandObjectStream_Vtbl;
-		obj->pStream->ref = 1;	
-		obj->pStream->pParentObject = obj;
-		/* prepare IDirectMusicBand */
-		DMUSIC_CreateDirectMusicBand (&IID_IDirectMusicBand, (LPDIRECTMUSICBAND*)&obj->pBand, NULL);
-		obj->pBand->pObject = obj;
-		*ppObject = (LPDIRECTMUSICOBJECT) obj;
-		return S_OK;
-	}
-	WARN("No interface found\n");
-	
-	return E_NOINTERFACE;
-}
-	
-/*****************************************************************************
- * IDirectMusicBandObjectStream implementation
- */
-/* IDirectMusicBandObjectStream IUnknown part: */
-HRESULT WINAPI IDirectMusicBandObjectStream_QueryInterface (LPPERSISTSTREAM iface, REFIID riid, LPVOID *ppobj)
-{
-	ICOM_THIS(IDirectMusicBandObjectStream,iface);
-
-	if (IsEqualGUID(riid, &IID_IUnknown)
-		|| IsEqualGUID(riid, &IID_IPersistStream)) {
-		IDirectMusicBandObjectStream_AddRef(iface);
-		*ppobj = This;
-		return S_OK;
-	}
-	WARN("(%p)->(%s,%p),not found\n",This,debugstr_guid(riid),ppobj);
-	return E_NOINTERFACE;
-}
-
-ULONG WINAPI IDirectMusicBandObjectStream_AddRef (LPPERSISTSTREAM iface)
-{
-	ICOM_THIS(IDirectMusicBandObjectStream,iface);
-	TRACE("(%p) : AddRef from %ld\n", This, This->ref);
-	return ++(This->ref);
-}
-
-ULONG WINAPI IDirectMusicBandObjectStream_Release (LPPERSISTSTREAM iface)
-{
-	ICOM_THIS(IDirectMusicBandObjectStream,iface);
-	ULONG ref = --This->ref;
-	TRACE("(%p) : ReleaseRef to %ld\n", This, This->ref);
-	if (ref == 0) {
-		HeapFree(GetProcessHeap(), 0, This);
-	}
-	return ref;
-}
-
-/* IDirectMusicBandObjectStream IPersist part: */
-HRESULT WINAPI IDirectMusicBandObjectStream_GetClassID (LPPERSISTSTREAM iface, CLSID* pClassID)
-{
-	return E_NOTIMPL;
-}
-
-/* IDirectMusicBandObjectStream IPersistStream part: */
-HRESULT WINAPI IDirectMusicBandObjectStream_IsDirty (LPPERSISTSTREAM iface)
-{
-	return E_NOTIMPL;
-}
-
-HRESULT WINAPI IDirectMusicBandObjectStream_Load (LPPERSISTSTREAM iface, IStream* pStm)
-{
-	ICOM_THIS(IDirectMusicBandObjectStream,iface);
-	FOURCC chunkID;
-	DWORD chunkSize, StreamSize, StreamCount, ListSize[3], ListCount[3];
+HRESULT WINAPI IDirectMusicBandImpl_IDirectMusicObject_ParseDescriptor (LPDIRECTMUSICOBJECT iface, LPSTREAM pStream, LPDMUS_OBJECTDESC pDesc) {
+	DMUS_PRIVATE_CHUNK Chunk;
+	DWORD StreamSize, StreamCount, ListSize[1], ListCount[1];
 	LARGE_INTEGER liMove; /* used when skipping chunks */
-	DMUS_IO_REFERENCE tempReferenceHeader;
-	DMUS_OBJECTDESC ObjDesc;
-	IDirectMusicBandImpl* pBand = This->pParentObject->pBand; /* that's where we load data to */
-	LPDIRECTMUSICLOADER pLoader;
-	LPDIRECTMUSICGETLOADER pGetLoader;
+
+	TRACE("(%p, %p)\n", pStream, pDesc);
 	
-	IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-	IStream_Read (pStm, &chunkSize, sizeof(DWORD), NULL);
-	TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-	switch (chunkID) {	
+	/* FIXME: should this be determined from stream? */
+	pDesc->dwValidData |= DMUS_OBJ_CLASS;
+	memcpy (&pDesc->guidClass, &CLSID_DirectMusicBand, sizeof(CLSID));
+	
+	IStream_Read (pStream, &Chunk, sizeof(FOURCC)+sizeof(DWORD), NULL);
+	TRACE_(dmfile)(": %s chunk (size = 0x%04lx)", debugstr_fourcc (Chunk.fccID), Chunk.dwSize);
+	switch (Chunk.fccID) {	
 		case FOURCC_RIFF: {
-			IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);				
-			TRACE_(dmfile)(": RIFF chunk of type %s", debugstr_fourcc(chunkID));
-			StreamSize = chunkSize - sizeof(FOURCC);
+			IStream_Read (pStream, &Chunk.fccID, sizeof(FOURCC), NULL);				
+			TRACE_(dmfile)(": RIFF chunk of type %s", debugstr_fourcc(Chunk.fccID));
+			StreamSize = Chunk.dwSize - sizeof(FOURCC);
 			StreamCount = 0;
-			switch (chunkID) {
-				case DMUS_FOURCC_BAND_FORM: {
-					TRACE_(dmfile)(": band  form\n");
-					do {
-						IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-						IStream_Read (pStm, &chunkSize, sizeof(FOURCC), NULL);
-						StreamCount += sizeof(FOURCC) + sizeof(DWORD) + chunkSize;
-						TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-						switch (chunkID) {
-							case DMUS_FOURCC_GUID_CHUNK: {
-								TRACE_(dmfile)(": GUID chunk\n");
-								IStream_Read (pStm, pBand->guidID, chunkSize, NULL);
-								break;
-							}
-							case DMUS_FOURCC_VERSION_CHUNK: {
-								TRACE_(dmfile)(": version chunk\n");
-								IStream_Read (pStm, pBand->vVersion, chunkSize, NULL);
-								break;
-							}
-							case FOURCC_LIST: {
-								IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);				
-								TRACE_(dmfile)(": LIST chunk of type %s", debugstr_fourcc(chunkID));
-								ListSize[0] = chunkSize - sizeof(FOURCC);
-								ListCount[0] = 0;
-								switch (chunkID) {
-									case DMUS_FOURCC_UNFO_LIST: {
-										TRACE_(dmfile)(": UNFO list\n");
-										do {
-											IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-											IStream_Read (pStm, &chunkSize, sizeof(FOURCC), NULL);
-											ListCount[0] += sizeof(FOURCC) + sizeof(DWORD) + chunkSize;
-											TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-											switch (chunkID) {
-												/* don't ask me why, but M$ puts INFO elements in UNFO list sometimes
-                                              (though strings seem to be valid unicode) */
-												case mmioFOURCC('I','N','A','M'):
-												case DMUS_FOURCC_UNAM_CHUNK: {
-													TRACE_(dmfile)(": name chunk\n");
-													pBand->wzName = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, chunkSize);
-													IStream_Read (pStm, pBand->wzName, chunkSize, NULL);
-													break;
-												}
-												case mmioFOURCC('I','A','R','T'):
-												case DMUS_FOURCC_UART_CHUNK: {
-													TRACE_(dmfile)(": artist chunk\n");
-													pBand->wzArtist = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, chunkSize);
-													IStream_Read (pStm, pBand->wzArtist, chunkSize, NULL);
-													break;
-												}
-												case mmioFOURCC('I','C','O','P'):
-												case DMUS_FOURCC_UCOP_CHUNK: {
-													TRACE_(dmfile)(": copyright chunk\n");
-													pBand->wzCopyright = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, chunkSize);
-													IStream_Read (pStm, pBand->wzCopyright, chunkSize, NULL);
-													break;
-												}
-												case mmioFOURCC('I','S','B','J'):
-												case DMUS_FOURCC_USBJ_CHUNK: {
-													TRACE_(dmfile)(": subject chunk\n");
-													pBand->wzSubject = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, chunkSize);
-													IStream_Read (pStm, pBand->wzSubject, chunkSize, NULL);
-													break;
-												}
-												case mmioFOURCC('I','C','M','T'):
-												case DMUS_FOURCC_UCMT_CHUNK: {
-													TRACE_(dmfile)(": comment chunk\n");
-													pBand->wzComment = HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, chunkSize);
-													IStream_Read (pStm, pBand->wzComment, chunkSize, NULL);
-													break;
-												}
-												default: {
-													TRACE_(dmfile)(": unknown chunk (irrevelant & skipping)\n");
-													liMove.QuadPart = chunkSize;
-													IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL);
-													break;						
-												}
-											}
-											TRACE_(dmfile)(": ListCount[0] = %ld < ListSize[0] = %ld\n", ListCount[0], ListSize[0]);
-										} while (ListCount[0] < ListSize[0]);
-										break;
-									}
-									case DMUS_FOURCC_INSTRUMENTS_LIST: {
-										TRACE_(dmfile)(": instruments list\n");
-										do {
-											IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-											IStream_Read (pStm, &chunkSize, sizeof(FOURCC), NULL);
-											ListCount[0] += sizeof(FOURCC) + sizeof(DWORD) + chunkSize;
-											TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-											switch (chunkID) {
-												case FOURCC_LIST: {
-													IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);				
-													TRACE_(dmfile)(": LIST chunk of type %s", debugstr_fourcc(chunkID));
-													ListSize[1] = chunkSize - sizeof(FOURCC);
-													ListCount[1] = 0;
-													switch (chunkID) {
-														case DMUS_FOURCC_INSTRUMENT_LIST: {
-															/* init new instrument list entry */
-															LPDMUS_PRIVATE_INSTRUMENT pNewInstrument = (LPDMUS_PRIVATE_INSTRUMENT) HeapAlloc (GetProcessHeap (), HEAP_ZERO_MEMORY, sizeof(DMUS_PRIVATE_INSTRUMENT));
-															TRACE_(dmfile)(": instrument list\n");
-															do {
-																IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-																IStream_Read (pStm, &chunkSize, sizeof(FOURCC), NULL);
-																ListCount[1] += sizeof(FOURCC) + sizeof(DWORD) + chunkSize;
-																TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-																switch (chunkID) {
-																	case DMUS_FOURCC_INSTRUMENT_CHUNK: {
-																		TRACE_(dmfile)(": band instrument header\n");
-																		IStream_Read (pStm, &pNewInstrument->pInstrument, chunkSize, NULL);
-																		break;
-																	}
-																	case FOURCC_LIST: {
-																		IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);				
-																		TRACE_(dmfile)(": LIST chunk of type %s", debugstr_fourcc(chunkID));
-																		ListSize[2] = chunkSize - sizeof(FOURCC);
-																		ListCount[2] = 0;
-																		switch (chunkID) {
-																			case DMUS_FOURCC_REF_LIST: {
-																				TRACE_(dmfile)(": reference list\n");
-																				ZeroMemory ((LPVOID)&ObjDesc, sizeof(DMUS_OBJECTDESC));
-																				do {
-																					IStream_Read (pStm, &chunkID, sizeof(FOURCC), NULL);
-																					IStream_Read (pStm, &chunkSize, sizeof(FOURCC), NULL);
-																					ListCount[2] += sizeof(FOURCC) + sizeof(DWORD) + chunkSize;
-																					TRACE_(dmfile)(": %s chunk (size = %ld)", debugstr_fourcc (chunkID), chunkSize);
-																					switch (chunkID) {
-																						case DMUS_FOURCC_REF_CHUNK: {
-																							TRACE_(dmfile)(": reference header chunk\n");
-																							IStream_Read (pStm, &tempReferenceHeader, chunkSize, NULL);
-																							/* copy retrieved data to DMUS_OBJECTDESC */
-																							ObjDesc.dwSize = sizeof(DMUS_OBJECTDESC);
-																							ObjDesc.guidClass = tempReferenceHeader.guidClassID;
-																							ObjDesc.dwValidData = tempReferenceHeader.dwValidData;
-																							break;																	
-																						}
-																						case DMUS_FOURCC_GUID_CHUNK: {
-																							TRACE_(dmfile)(": guid chunk\n");
-																							IStream_Read (pStm, &ObjDesc.guidObject, chunkSize, NULL);
-																							break;
-																						}
-																						case DMUS_FOURCC_DATE_CHUNK: {
-																							TRACE_(dmfile)(": file date chunk\n");
-																							IStream_Read (pStm, &ObjDesc.ftDate, chunkSize, NULL);
-																							break;
-																						}
-																						case DMUS_FOURCC_NAME_CHUNK: {
-																							TRACE_(dmfile)(": name chunk\n");
-																							IStream_Read (pStm, &ObjDesc.wszName, chunkSize, NULL);
-																							break;
-																						}
-																						case DMUS_FOURCC_FILE_CHUNK: {
-																							TRACE_(dmfile)(": file name chunk\n");
-																							IStream_Read (pStm, &ObjDesc.wszFileName, chunkSize, NULL);
-																							break;
-																						}
-																						case DMUS_FOURCC_CATEGORY_CHUNK: {
-																							TRACE_(dmfile)(": category chunk\n");
-																							IStream_Read (pStm, &ObjDesc.wszCategory, chunkSize, NULL);
-																							break;
-																						}
-																						case DMUS_FOURCC_VERSION_CHUNK: {
-																							TRACE_(dmfile)(": version chunk\n");
-																							IStream_Read (pStm, &ObjDesc.vVersion, chunkSize, NULL);
-																							break;
-																						}
-																						default: {
-																							TRACE_(dmfile)(": unknown chunk (skipping)\n");
-																							liMove.QuadPart = chunkSize;
-																							IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL); /* skip this chunk */
-																							break;
-																						}
-																					}
-																					TRACE_(dmfile)(": ListCount[2] = %ld < ListSize[2] = %ld\n", ListCount[2], ListSize[2]);
-																				} while (ListCount[2] < ListSize[2]);
-																				/* let's see what we have */
-																				TRACE_(dmfile)(": (READ): reference: dwSize = %ld; dwValidData = %ld; guidObject = %s; guidClass = %s; \
-vVersion = %08lx,%08lx; wszName = %s; wszCategory = %s; wszFileName = %s\n", ObjDesc.dwSize, ObjDesc.dwValidData, debugstr_guid(&ObjDesc.guidObject), debugstr_guid(&ObjDesc.guidClass),
-ObjDesc.vVersion.dwVersionMS, ObjDesc.vVersion.dwVersionLS, debugstr_w(ObjDesc.wszName), debugstr_w(ObjDesc.wszCategory), debugstr_w(ObjDesc.wszFileName));
-																				/* now, let's convience loader to load reference */								
-																				if (IStream_QueryInterface (pStm, &IID_IDirectMusicGetLoader, (LPVOID*)&pGetLoader) == S_OK) {
-																					if (IDirectMusicGetLoader_GetLoader (pGetLoader, &pLoader) == S_OK) {
-																						/* load referenced object */
-																						IDirectMusicObject* pObject;
-																						if(FAILED(IDirectMusicLoader_GetObject (pLoader, &ObjDesc, &IID_IDirectMusicObject, (LPVOID*)&pObject)))
-																						/* acquire collection from loaded referenced object */
-																						if(FAILED(IDirectMusicObject_QueryInterface (pObject, &IID_IDirectMusicCollection, (LPVOID*)&pNewInstrument->ppReferenceCollection)))
-																							IDirectMusicLoader_Release (pLoader);
-																					}
-																					IDirectMusicGetLoader_Release (pGetLoader);											
-																				} else {
-																					ERR("Could not get IDirectMusicGetLoader... reference will not be loaded :(\n");
-																					/* E_FAIL */
-																				}
-																			break;
-																		}
-																		default: {
-																			TRACE_(dmfile)(": unexpected chunk; loading failed)\n");
-																			return E_FAIL;
-																		}
-																	}
-																	break;
-																}
-																	default: {
-																		TRACE_(dmfile)(": unknown chunk (skipping)\n");
-																		liMove.QuadPart = chunkSize;
-																		IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL); /* skip this chunk */
-																		break;					
-																	}	
-																}
-																TRACE_(dmfile)(": ListCount[1] = %ld < ListSize[1] = %ld\n", ListCount[1], ListSize[1]);
-															} while (ListCount[1] < ListSize[1]);
-															/* hmm... in dxdiag segment's band there aren't any references, but loader still desperatly
-														       loads default collection... does that mean that if there is no reference, use default?
-														    */
-															if (!pNewInstrument->ppReferenceCollection) {
-																TRACE_(dmfile)(": (READ): loading default collection (as no specific reference was made)\n");
-																ZeroMemory ((LPVOID)&ObjDesc, sizeof(DMUS_OBJECTDESC));
-																ObjDesc.dwSize = sizeof(DMUS_OBJECTDESC);
-        														ObjDesc.dwValidData = DMUS_OBJ_CLASS | DMUS_OBJ_OBJECT;
-																ObjDesc.guidObject = GUID_DefaultGMCollection;
-																ObjDesc.guidClass = CLSID_DirectMusicCollection;
-																if (SUCCEEDED(IStream_QueryInterface (pStm, &IID_IDirectMusicGetLoader, (LPVOID*)&pGetLoader))) {
-																	if (SUCCEEDED(IDirectMusicGetLoader_GetLoader (pGetLoader, &pLoader))) {
-																		IDirectMusicObject* pObject;
-																		if (SUCCEEDED(IDirectMusicLoader_GetObject (pLoader, &ObjDesc, &IID_IDirectMusicObject, (LPVOID*)&pObject))) {
-																			IDirectMusicObject_QueryInterface (pObject, &IID_IDirectMusicCollection, (LPVOID*)&pNewInstrument->ppReferenceCollection);
-																			IDirectMusicLoader_Release (pLoader);
-																		}
-																	}
-																	IDirectMusicGetLoader_Release (pGetLoader);											
-																} else {
-																	ERR("Could not get IDirectMusicGetLoader... reference will not be loaded :(\n");
-																	/* E_FAIL */
-																}
-															}
-															list_add_tail (&This->pParentObject->pBand->Instruments, &pNewInstrument->entry);
-															break;
-														}
-														default: {
-															TRACE_(dmfile)(": unexpected chunk; loading failed)\n");
-															return E_FAIL;
-														}
-													}
-													break;
-												}
-												default: {
-													TRACE_(dmfile)(": unknown chunk (irrevelant & skipping)\n");
-													liMove.QuadPart = chunkSize;
-													IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL);
-													break;						
-												}
-											}
-											TRACE_(dmfile)(": ListCount[0] = %ld < ListSize[0] = %ld\n", ListCount[0], ListSize[0]);
-										} while (ListCount[0] < ListSize[0]);
-										break;
-									}
-									default: {
-										TRACE_(dmfile)(": unknown (skipping)\n");
-										liMove.QuadPart = chunkSize - sizeof(FOURCC);
-										IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL);
-										break;						
-									}
-								}
-								break;
-							}	
-							default: {
-								TRACE_(dmfile)(": unknown chunk (irrevelant & skipping)\n");
-								liMove.QuadPart = chunkSize;
-								IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL);
-								break;						
-							}
+			if (Chunk.fccID == DMUS_FOURCC_BAND_FORM) {
+				TRACE_(dmfile)(": band form\n");
+				do {
+					IStream_Read (pStream, &Chunk, sizeof(FOURCC)+sizeof(DWORD), NULL);
+					StreamCount += sizeof(FOURCC) + sizeof(DWORD) + Chunk.dwSize;
+					TRACE_(dmfile)(": %s chunk (size = 0x%04lx)", debugstr_fourcc (Chunk.fccID), Chunk.dwSize);
+					switch (Chunk.fccID) {
+						case DMUS_FOURCC_GUID_CHUNK: {
+							TRACE_(dmfile)(": GUID chunk\n");
+							pDesc->dwValidData |= DMUS_OBJ_OBJECT;
+							IStream_Read (pStream, &pDesc->guidObject, Chunk.dwSize, NULL);
+							break;
 						}
-						TRACE_(dmfile)(": StreamCount[0] = %ld < StreamSize[0] = %ld\n", StreamCount, StreamSize);
-					} while (StreamCount < StreamSize);
-					break;
-				}
-				default: {
-					TRACE_(dmfile)(": unexpected chunk; loading failed)\n");
-					liMove.QuadPart = StreamSize;
-					IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL); /* skip the rest of the chunk */
-					return E_FAIL;
-				}
+						case DMUS_FOURCC_VERSION_CHUNK: {
+							TRACE_(dmfile)(": version chunk\n");
+							pDesc->dwValidData |= DMUS_OBJ_VERSION;
+							IStream_Read (pStream, &pDesc->vVersion, Chunk.dwSize, NULL);
+							break;
+						}
+						case DMUS_FOURCC_CATEGORY_CHUNK: {
+							TRACE_(dmfile)(": category chunk\n");
+							pDesc->dwValidData |= DMUS_OBJ_CATEGORY;
+							IStream_Read (pStream, pDesc->wszCategory, Chunk.dwSize, NULL);
+							break;
+						}
+						case FOURCC_LIST: {
+							IStream_Read (pStream, &Chunk.fccID, sizeof(FOURCC), NULL);				
+							TRACE_(dmfile)(": LIST chunk of type %s", debugstr_fourcc(Chunk.fccID));
+							ListSize[0] = Chunk.dwSize - sizeof(FOURCC);
+							ListCount[0] = 0;
+							switch (Chunk.fccID) {
+								/* evil M$ UNFO list, which can (!?) contain INFO elements */
+								case DMUS_FOURCC_UNFO_LIST: {
+									TRACE_(dmfile)(": UNFO list\n");
+									do {
+										IStream_Read (pStream, &Chunk, sizeof(FOURCC)+sizeof(DWORD), NULL);
+										ListCount[0] += sizeof(FOURCC) + sizeof(DWORD) + Chunk.dwSize;
+										TRACE_(dmfile)(": %s chunk (size = 0x%04lx)", debugstr_fourcc (Chunk.fccID), Chunk.dwSize);
+										switch (Chunk.fccID) {
+											/* don't ask me why, but M$ puts INFO elements in UNFO list sometimes
+                                             (though strings seem to be valid unicode) */
+											case mmioFOURCC('I','N','A','M'):
+											case DMUS_FOURCC_UNAM_CHUNK: {
+												TRACE_(dmfile)(": name chunk\n");
+												pDesc->dwValidData |= DMUS_OBJ_NAME;
+												IStream_Read (pStream, pDesc->wszName, Chunk.dwSize, NULL);
+												break;
+											}
+											case mmioFOURCC('I','A','R','T'):
+											case DMUS_FOURCC_UART_CHUNK: {
+												TRACE_(dmfile)(": artist chunk (ignored)\n");
+												liMove.QuadPart = Chunk.dwSize;
+												IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+												break;
+											}
+											case mmioFOURCC('I','C','O','P'):
+											case DMUS_FOURCC_UCOP_CHUNK: {
+												TRACE_(dmfile)(": copyright chunk (ignored)\n");
+												liMove.QuadPart = Chunk.dwSize;
+												IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+												break;
+											}
+											case mmioFOURCC('I','S','B','J'):
+											case DMUS_FOURCC_USBJ_CHUNK: {
+												TRACE_(dmfile)(": subject chunk (ignored)\n");
+												liMove.QuadPart = Chunk.dwSize;
+												IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+												break;
+											}
+											case mmioFOURCC('I','C','M','T'):
+											case DMUS_FOURCC_UCMT_CHUNK: {
+												TRACE_(dmfile)(": comment chunk (ignored)\n");
+												liMove.QuadPart = Chunk.dwSize;
+												IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+												break;
+											}
+											default: {
+												TRACE_(dmfile)(": unknown chunk (irrevelant & skipping)\n");
+												liMove.QuadPart = Chunk.dwSize;
+												IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+												break;						
+											}
+										}
+										TRACE_(dmfile)(": ListCount[0] = %ld < ListSize[0] = %ld\n", ListCount[0], ListSize[0]);
+									} while (ListCount[0] < ListSize[0]);
+									break;
+								}
+								default: {
+									TRACE_(dmfile)(": unknown (skipping)\n");
+									liMove.QuadPart = Chunk.dwSize - sizeof(FOURCC);
+									IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+									break;						
+								}
+							}
+							break;
+						}	
+						default: {
+							TRACE_(dmfile)(": unknown chunk (irrevelant & skipping)\n");
+							liMove.QuadPart = Chunk.dwSize;
+							IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL);
+							break;						
+						}
+					}
+					TRACE_(dmfile)(": StreamCount[0] = %ld < StreamSize[0] = %ld\n", StreamCount, StreamSize);
+				} while (StreamCount < StreamSize);
+				break;
+			} else {
+				TRACE_(dmfile)(": unexpected chunk; loading failed)\n");
+				liMove.QuadPart = StreamSize;
+				IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL); /* skip the rest of the chunk */
+				return E_FAIL;
 			}
+		
 			TRACE_(dmfile)(": reading finished\n");
 			break;
 		}
 		default: {
 			TRACE_(dmfile)(": unexpected chunk; loading failed)\n");
-			liMove.QuadPart = chunkSize;
-			IStream_Seek (pStm, liMove, STREAM_SEEK_CUR, NULL); /* skip the rest of the chunk */
-			return E_FAIL;
+			liMove.QuadPart = Chunk.dwSize;
+			IStream_Seek (pStream, liMove, STREAM_SEEK_CUR, NULL); /* skip the rest of the chunk */
+			return DMUS_E_INVALIDFILE;
 		}
+	}	
+	
+	TRACE(": returning descriptor:\n");
+	if (TRACE_ON(dmband)) {
+		DMUSIC_dump_DMUS_OBJECTDESC (pDesc);
 	}
 	
-	/* DEBUG: dumps whole band object tree: */
-	if (TRACE_ON(dmband)) {
-		int r = 0;
-		DMUS_PRIVATE_INSTRUMENT *tmpEntry;
-		struct list *listEntry;
-
-		TRACE("*** IDirectMusicBand (%p) ***\n", pBand);
-		if (pBand->guidID)
-			TRACE(" - GUID = %s\n", debugstr_guid(pBand->guidID));
-		if (pBand->vVersion)
-			TRACE(" - Version = %i,%i,%i,%i\n", (pBand->vVersion->dwVersionMS >> 8) && 0x0000FFFF, pBand->vVersion->dwVersionMS && 0x0000FFFF, \
-				(pBand->vVersion->dwVersionLS >> 8) && 0x0000FFFF, pBand->vVersion->dwVersionLS && 0x0000FFFF);
-		if (pBand->wzName)
-			TRACE(" - Name = %s\n", debugstr_w(pBand->wzName));
-		if (pBand->wzArtist)		
-			TRACE(" - Artist = %s\n", debugstr_w(pBand->wzArtist));
-		if (pBand->wzCopyright)
-			TRACE(" - Copyright = %s\n", debugstr_w(pBand->wzCopyright));
-		if (pBand->wzSubject)
-			TRACE(" - Subject = %s\n", debugstr_w(pBand->wzSubject));
-		if (pBand->wzComment)
-			TRACE(" - Comment = %s\n", debugstr_w(pBand->wzComment));
-		
-		TRACE(" - Instruments:\n");
-		
-		LIST_FOR_EACH (listEntry, &This->pParentObject->pBand->Instruments) {
-			tmpEntry = LIST_ENTRY( listEntry, DMUS_PRIVATE_INSTRUMENT, entry );
-			TRACE("    - Instrument[%i]:\n", r);
-			TRACE("       - Instrument header:\n");
-			TRACE("          - dwPatch = %ld\n", tmpEntry->pInstrument.dwPatch);
-			TRACE("          - dwAssignPatch = %ld\n", tmpEntry->pInstrument.dwAssignPatch);
-			TRACE("          - dwNoteRanges[4] = %ln\n", tmpEntry->pInstrument.dwNoteRanges);
-			TRACE("          - dwPChannel = %ld\n", tmpEntry->pInstrument.dwPChannel);
-			TRACE("          - dwFlags = %ld\n", tmpEntry->pInstrument.dwFlags);
-			TRACE("          - bPan = %i\n", tmpEntry->pInstrument.bPan);
-			TRACE("          - bVolume = %i\n", tmpEntry->pInstrument.bVolume);
-			TRACE("          - nTranspose = %i\n", tmpEntry->pInstrument.nTranspose);
-			TRACE("          - dwChannelPriority = %ld\n", tmpEntry->pInstrument.dwChannelPriority);
-			TRACE("          - nPitchBendRange = %i\n", tmpEntry->pInstrument.nPitchBendRange);
-			TRACE("       - Reference collection: %p\n", tmpEntry->ppReferenceCollection);
-			r++;
-		}
-	}
-
 	return S_OK;
 }
 
-HRESULT WINAPI IDirectMusicBandObjectStream_Save (LPPERSISTSTREAM iface, IStream* pStm, BOOL fClearDirty)
-{
-	return E_NOTIMPL;
-}
-
-HRESULT WINAPI IDirectMusicBandObjectStream_GetSizeMax (LPPERSISTSTREAM iface, ULARGE_INTEGER* pcbSize)
-{
-	return E_NOTIMPL;
-}
-
-ICOM_VTABLE(IPersistStream) DirectMusicBandObjectStream_Vtbl =
-{
+ICOM_VTABLE(IDirectMusicObject) DirectMusicBand_Object_Vtbl = {
     ICOM_MSVTABLE_COMPAT_DummyRTTIVALUE
-	IDirectMusicBandObjectStream_QueryInterface,
-	IDirectMusicBandObjectStream_AddRef,
-	IDirectMusicBandObjectStream_Release,
-	IDirectMusicBandObjectStream_GetClassID,
-	IDirectMusicBandObjectStream_IsDirty,
-	IDirectMusicBandObjectStream_Load,
-	IDirectMusicBandObjectStream_Save,
-	IDirectMusicBandObjectStream_GetSizeMax
+	IDirectMusicBandImpl_IDirectMusicObject_QueryInterface,
+	IDirectMusicBandImpl_IDirectMusicObject_AddRef,
+	IDirectMusicBandImpl_IDirectMusicObject_Release,
+	IDirectMusicBandImpl_IDirectMusicObject_GetDescriptor,
+	IDirectMusicBandImpl_IDirectMusicObject_SetDescriptor,
+	IDirectMusicBandImpl_IDirectMusicObject_ParseDescriptor
 };
+
+/* IDirectMusicBandImpl IPersistStream part: */
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_QueryInterface (LPPERSISTSTREAM iface, REFIID riid, LPVOID *ppobj) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, PersistStreamVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_QueryInterface ((LPUNKNOWN)&This->UnknownVtbl, riid, ppobj);
+}
+
+ULONG WINAPI IDirectMusicBandImpl_IPersistStream_AddRef (LPPERSISTSTREAM iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, PersistStreamVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_AddRef ((LPUNKNOWN)&This->UnknownVtbl);
+}
+
+ULONG WINAPI IDirectMusicBandImpl_IPersistStream_Release (LPPERSISTSTREAM iface) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, PersistStreamVtbl, iface);
+	return IDirectMusicBandImpl_IUnknown_Release ((LPUNKNOWN)&This->UnknownVtbl);	
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_GetClassID (LPPERSISTSTREAM iface, CLSID* pClassID) {
+	return E_NOTIMPL;
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_IsDirty (LPPERSISTSTREAM iface) {
+	return E_NOTIMPL;
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_Load (LPPERSISTSTREAM iface, IStream* pStm) {
+	ICOM_THIS_MULTI(IDirectMusicBandImpl, PersistStreamVtbl, iface);
+	FIXME("(%p,%p): loading not implemented yet\n", This, pStm);
+	return S_OK;
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_Save (LPPERSISTSTREAM iface, IStream* pStm, BOOL fClearDirty) {
+	return E_NOTIMPL;
+}
+
+HRESULT WINAPI IDirectMusicBandImpl_IPersistStream_GetSizeMax (LPPERSISTSTREAM iface, ULARGE_INTEGER* pcbSize) {
+	return E_NOTIMPL;
+}
+
+ICOM_VTABLE(IPersistStream) DirectMusicBand_PersistStream_Vtbl = {
+    ICOM_MSVTABLE_COMPAT_DummyRTTIVALUE
+	IDirectMusicBandImpl_IPersistStream_QueryInterface,
+	IDirectMusicBandImpl_IPersistStream_AddRef,
+	IDirectMusicBandImpl_IPersistStream_Release,
+	IDirectMusicBandImpl_IPersistStream_GetClassID,
+	IDirectMusicBandImpl_IPersistStream_IsDirty,
+	IDirectMusicBandImpl_IPersistStream_Load,
+	IDirectMusicBandImpl_IPersistStream_Save,
+	IDirectMusicBandImpl_IPersistStream_GetSizeMax
+};
+
+/* for ClassFactory */
+HRESULT WINAPI DMUSIC_CreateDirectMusicBandImpl (LPCGUID lpcGUID, LPVOID* ppobj, LPUNKNOWN pUnkOuter) {
+	IDirectMusicBandImpl* obj;
+	
+	obj = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(IDirectMusicBandImpl));
+	if (NULL == obj) {
+		*ppobj = (LPVOID) NULL;
+		return E_OUTOFMEMORY;
+	}
+	obj->UnknownVtbl = &DirectMusicBand_Unknown_Vtbl;
+	obj->BandVtbl = &DirectMusicBand_Band_Vtbl;
+	obj->ObjectVtbl = &DirectMusicBand_Object_Vtbl;
+	obj->PersistStreamVtbl = &DirectMusicBand_PersistStream_Vtbl;
+	obj->pDesc = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(DMUS_OBJECTDESC));
+	DM_STRUCT_INIT(obj->pDesc);
+	obj->pDesc->dwValidData |= DMUS_OBJ_CLASS;
+	memcpy (&obj->pDesc->guidClass, &CLSID_DirectMusicBand, sizeof (CLSID));
+	obj->ref = 0; /* will be inited by QueryInterface */
+	list_init (&obj->Instruments);
+	
+	return IDirectMusicBandImpl_IUnknown_QueryInterface ((LPUNKNOWN)&obj->UnknownVtbl, lpcGUID, ppobj);
+}
