@@ -18,6 +18,7 @@ C_SRCS = \
 	directx.c \
 	indexbuffer.c \
 	resource.c \
+	shader.c \
 	surface.c \
 	swapchain.c \
 	texture.c \
