@@ -20,6 +20,7 @@
 #include "progman.h"
 #include "accel.rc"
 
+#include "Cs.rc"
 /* #include "Da.rc" */
 #include "De.rc"
 #include "En.rc"
