@@ -35,6 +35,7 @@
 #include "msrle_En.rc"
 #include "msrle_Es.rc"
 #include "msrle_Fr.rc"
+#include "msrle_It.rc"
 #include "msrle_Pt.rc"
 #include "msrle_Ru.rc"
 #include "msrle_Si.rc"
