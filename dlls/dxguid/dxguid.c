@@ -44,3 +44,4 @@
 #include "dplobby.h"
 #include "dinput.h"
 #include "ddrawi.h"
+#include "dxfile.h"
