@@ -19,6 +19,10 @@
 #ifndef __WINE_LMCONS_H
 #define __WINE_LMCONS_H
 
+/* Types */
+
+#define NET_API_STATUS          DWORD
+
 /* Lan manager API defines */
 
 #define UNLEN       256                 /* Maximum user name length */
