@@ -38,7 +38,6 @@
 
 #include "dsound_test.h"
 
-
 #define PI 3.14159265358979323846
 char* wave_generate_la(WAVEFORMATEX* wfx, double duration, DWORD* size)
 {
@@ -526,7 +525,7 @@ static HRESULT test_secondary(LPGUID lpGuid, int play,
 
     /* Create the DirectSound object */
     rc=DirectSoundCreate(lpGuid,&dso,NULL);
-    ok(rc==DS_OK,"DirectSoundCreate failed: 0x%lx\n",rc);
+    ok(rc==DS_OK,"DirectSoundCreate failed: 0x%08lx\n",rc);
     if (rc!=DS_OK)
         return rc;
 
@@ -692,50 +691,6 @@ EXIT:
         return DSERR_GENERIC;
 
     return rc;
-}
-
-static HRESULT test_dsound(LPGUID lpGuid)
-{
-    HRESULT rc;
-    LPDIRECTSOUND dso=NULL;
-    DWORD speaker_config, new_speaker_config;
-    int ref;
-
-    /* The basic DirectSound tests are performed in the playback test */
-
-    /* Create the DirectSound object */
-    rc=DirectSoundCreate(lpGuid,&dso,NULL);
-    ok(rc==DS_OK,"DirectSoundCreate failed: 0x%lx\n",rc);
-    if (rc!=DS_OK)
-        return rc;
-
-    rc=IDirectSound_GetSpeakerConfig(dso,0);
-    ok(rc==DSERR_INVALIDPARAM,"GetSpeakerConfig should have failed: 0x%lx\n",rc);
-
-    rc=IDirectSound_GetSpeakerConfig(dso,&speaker_config);
-    ok(rc==DS_OK,"GetSpeakerConfig failed: 0x%lx\n",rc);
-    if (rc==DS_OK) {
-        trace("  DirectSound SpeakerConfig: 0x%08lx\n", speaker_config);
-    }
-
-    speaker_config = DSSPEAKER_COMBINED(DSSPEAKER_STEREO,DSSPEAKER_GEOMETRY_WIDE);
-    rc=IDirectSound_SetSpeakerConfig(dso,speaker_config);
-    ok(rc==DS_OK,"SetSpeakerConfig failed: 0x%lx\n",rc);
-    if (rc==DS_OK) {
-        rc=IDirectSound_GetSpeakerConfig(dso,&new_speaker_config);
-        ok(rc==DS_OK,"GetSpeakerConfig failed: 0x%lx\n",rc);
-        if (rc==DS_OK)
-            ok(speaker_config==new_speaker_config,"SetSpeakerConfig failed to set speaker config: expected 0x%08lx, got 0x%08lx\n",
-               speaker_config,new_speaker_config);
-    }
-
-    /* Release the DirectSound object */
-    ref=IDirectSound_Release(dso);
-    ok(ref==0,"IDirectSound_Release has %d references, should have 0\n",ref);
-    if (ref!=0)
-        return DSERR_GENERIC;
-
-    return DS_OK;
 }
 
 static HRESULT test_primary(LPGUID lpGuid)
@@ -959,7 +914,6 @@ static BOOL WINAPI dsenum_callback(LPGUID lpGuid, LPCSTR lpcstrDescription,
                                    LPCSTR lpcstrModule, LPVOID lpContext)
 {
     trace("*** Testing %s - %s\n",lpcstrDescription,lpcstrModule);
-    test_dsound(lpGuid);
 
     trace("  Testing the primary buffer\n");
     test_primary(lpGuid);
