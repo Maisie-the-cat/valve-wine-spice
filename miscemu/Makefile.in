@@ -6,7 +6,6 @@ VPATH     = @srcdir@
 MODULE    = miscemu
 
 C_SRCS = \
-	emulate.c \
 	main.c
 
 all: $(MODULE).o
