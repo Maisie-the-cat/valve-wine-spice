@@ -1,0 +1,14 @@
+TOPSRC = @top_srcdir@
+MODULE = toolkit
+
+C_SRCS = \
+	arch.c \
+	heap.c \
+	sup.c \
+	winmain.c
+
+all: $(MODULE).o
+
+@MAKE_RULES@
+
+### Dependencies:
