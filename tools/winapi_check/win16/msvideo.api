@@ -1,0 +1,11 @@
+%long
+
+DWORD
+
+%ptr
+
+LPVOID
+
+%word
+
+WORD
