@@ -2,7 +2,8 @@
  *  Notepad
  *
  *  Copyright 1997,98 Marcel Baur <mbaur@g26.ethz.ch>
- *  Copyright 1998 Karl Backstr”m <karl_b@geocities.com>
+ *  Copyright 1998 Karl Backstrm <karl_b@geocities.com>
+ *  Copyright 2002 Sylvain Petreolle <spetreolle@yahoo.fr>
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -20,7 +21,5 @@
  */
 
 VOID LANGUAGE_UpdateWindowCaption(VOID);
-VOID LANGUAGE_SelectByNumber(UINT num);
-VOID LANGUAGE_SelectByName(LPCSTR lang);
-VOID LANGUAGE_DefaultHandle(WPARAM wParam);
-
+VOID LANGUAGE_LoadMenus(VOID);
+//VOID LANGUAGE_DefaultHandle(WPARAM wParam);
