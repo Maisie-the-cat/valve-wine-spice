@@ -44,3 +44,4 @@
 #include "wps_De.rc"
 #include "wps_Ko.rc"
 #include "wps_Fr.rc"
+#include "wps_Si.rc"
