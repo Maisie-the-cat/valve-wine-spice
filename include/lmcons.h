@@ -23,6 +23,8 @@
 
 #define NET_API_STATUS          DWORD
 
+#define MAX_PREFERRED_LENGTH            ((DWORD) -1)
+
 /* Lan manager API defines */
 
 #define UNLEN       256                 /* Maximum user name length */

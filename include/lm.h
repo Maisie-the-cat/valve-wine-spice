@@ -23,6 +23,7 @@
 
 #include <lmcons.h>
 #include <lmerr.h>
+#include <lmbrowsr.h>
 #include <lmaccess.h>
 #include <lmwksta.h>
 #include <lmapibuf.h>
