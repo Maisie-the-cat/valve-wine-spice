@@ -32,6 +32,7 @@
 #include "oleaut32_It.rc"
 #include "oleaut32_Nl.rc"
 #include "oleaut32_No.rc"
+#include "oleaut32_Pt.rc"
 #include "oleaut32_Sv.rc"
 #include "oleaut32_Th.rc"
 
