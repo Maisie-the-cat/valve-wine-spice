@@ -6,6 +6,7 @@ TESTDLL   = wininet.dll
 IMPORTS   = wininet
 
 CTESTS = \
+	generated.c \
 	http.c
 
 @MAKE_TEST_RULES@
