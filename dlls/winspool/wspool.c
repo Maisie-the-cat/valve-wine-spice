@@ -27,10 +27,11 @@
 #include "winbase.h"
 #include "wingdi.h"
 #include "winspool.h"
+#include "wspool.h"
 #include "wine/debug.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(winspool);
-
+HINSTANCE WINSPOOL_hInstance = NULL;
 
 /******************************************************************************
  *  DllMain
@@ -43,8 +44,7 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD reason, LPVOID lpReserved)
   switch (reason)
   {
     case DLL_PROCESS_ATTACH: {
-      extern void WINSPOOL_LoadSystemPrinters(void);
-
+      WINSPOOL_hInstance = hInstance;
       DisableThreadLibraryCalls(hInstance);
       WINSPOOL_LoadSystemPrinters();
       break;
