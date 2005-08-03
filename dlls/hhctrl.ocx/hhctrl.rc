@@ -23,6 +23,7 @@
 #include "wingdi.h"
 #include "winnls.h"
 #include "htmlhelp.h"
+#include "resource.h"
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
