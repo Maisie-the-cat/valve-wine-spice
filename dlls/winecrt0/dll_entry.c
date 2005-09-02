@@ -28,12 +28,13 @@ extern BOOL WINAPI DllMain( HINSTANCE inst, DWORD reason, LPVOID reserved );
 
 BOOL WINAPI __wine_spec_dll_entry( HINSTANCE inst, DWORD reason, LPVOID reserved )
 {
-    BOOL ret;
+    BOOL ret, needs_init = (__wine_spec_init_state != CONSTRUCTORS_DONE);
 
-    if (reason == DLL_PROCESS_ATTACH && __wine_spec_init_state == 1)
+    if (reason == DLL_PROCESS_ATTACH && needs_init)
         _init( __wine_main_argc, __wine_main_argv, __wine_main_environ );
+
     ret = DllMain( inst, reason, reserved );
-    if (reason == DLL_PROCESS_DETACH && __wine_spec_init_state == 1)
-        _fini();
+
+    if (reason == DLL_PROCESS_DETACH && needs_init) _fini();
     return ret;
 }
