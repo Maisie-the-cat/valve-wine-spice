@@ -23,6 +23,8 @@
 #include "winuser.h"
 #include "resource.h"
 
+#include "version.rc"
+
 #include "shlwapi_De.rc"
 #include "shlwapi_En.rc"
 #include "shlwapi_Es.rc"
