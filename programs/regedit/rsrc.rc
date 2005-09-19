@@ -40,6 +40,7 @@ IDC_REGEDIT ACCELERATORS
 
 /* include localised resources */
 
+#include "Bg.rc"
 #include "Cs.rc"
 #include "De.rc"
 #include "En.rc"
