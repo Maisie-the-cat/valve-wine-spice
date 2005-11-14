@@ -27,4 +27,5 @@
 #include "De.rc"
 #include "En.rc"
 #include "Fi.rc"
+#include "Ko.rc"
 #include "Ru.rc"
