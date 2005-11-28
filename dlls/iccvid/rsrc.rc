@@ -19,4 +19,5 @@
 #include "windef.h"
 #include "iccvid_private.h"
 
+#include "iccvid_De.rc"
 #include "iccvid_En.rc"
