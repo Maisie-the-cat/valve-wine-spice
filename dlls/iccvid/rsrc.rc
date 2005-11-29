@@ -21,3 +21,4 @@
 
 #include "iccvid_De.rc"
 #include "iccvid_En.rc"
+#include "iccvid_Ko.rc"
