@@ -23,3 +23,4 @@
 #include "msvidc32_En.rc"
 #include "msvidc32_Ko.rc"
 #include "msvidc32_No.rc"
+#include "msvidc32_Tr.rc"
