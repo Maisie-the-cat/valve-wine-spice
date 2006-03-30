@@ -25,4 +25,5 @@
 
 #include "resource.h"
 
+#include "twain_De.rc"
 #include "twain_En.rc"
