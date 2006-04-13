@@ -27,4 +27,5 @@
 
 #include "twain_De.rc"
 #include "twain_En.rc"
+#include "twain_Fi.rc"
 #include "twain_Ko.rc"
