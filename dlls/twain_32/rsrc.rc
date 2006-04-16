@@ -30,3 +30,4 @@
 #include "twain_Fi.rc"
 #include "twain_Fr.rc"
 #include "twain_Ko.rc"
+#include "twain_No.rc"
