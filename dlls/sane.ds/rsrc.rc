@@ -30,4 +30,5 @@
 #include "sane_Fi.rc"
 #include "sane_Fr.rc"
 #include "sane_Ko.rc"
+#include "sane_Nl.rc"
 #include "sane_No.rc"
