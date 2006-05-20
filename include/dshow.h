@@ -37,7 +37,7 @@
 #include <control.h>
 /*#include <evcode.h>*/
 #include <uuids.h>
-/*#include <errors.h>*/
+#include <errors.h>
 #include <audevcod.h>
 
 #ifndef OATRUE
