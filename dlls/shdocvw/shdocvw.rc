@@ -35,3 +35,5 @@
 #include "No.rc"
 #include "Pt.rc"
 #include "Tr.rc"
+
+1 TYPELIB LOADONCALL DISCARDABLE shdocvw_v1.tlb
