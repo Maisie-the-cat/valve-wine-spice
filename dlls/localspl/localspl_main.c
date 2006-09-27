@@ -58,14 +58,3 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
     }
     return TRUE;
 }
-
-
-/*****************************************************
- *   InitializePrintMonitor  (LOCALSPL.@)
- */
-
-LPMONITOREX WINAPI InitializePrintMonitor(LPWSTR regroot)
-{
-    FIXME("(%s) stub\n", debugstr_w(regroot));
-    return NULL;
-}
