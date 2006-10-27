@@ -25,5 +25,8 @@
 /* ## DLL-wide Globals ## */
 extern HINSTANCE LOCALSPL_hInstance;
 
+/* ## Resource-ID ## */
+#define IDS_LOCALPORT       500
+#define IDS_LOCALMONITOR    507
 
 #endif /* __WINE_LOCALSPL_PRIVATE__ */
