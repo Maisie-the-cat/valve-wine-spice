@@ -37,3 +37,4 @@
 #include "wine/wine_common_ver.rc"
 
 #include "spl_En.rc"
+#include "spl_De.rc"
