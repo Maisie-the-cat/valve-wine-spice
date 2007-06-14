@@ -20,7 +20,6 @@
 #define __WINE_GP_PRIVATE_H_
 
 #include "windef.h"
-#include "winbase.h"
 #include "gdiplus.h"
 
 #define GP_DEFAULT_PENSTYLE (PS_GEOMETRIC | PS_ENDCAP_FLAT)
@@ -38,6 +37,16 @@ struct GpPen{
 struct GpGraphics{
     HDC hdc;
     HWND hwnd;
+};
+
+struct GpBrush{
+    HBRUSH gdibrush;
+    GpBrushType bt;
+    COLORREF color;
+};
+
+struct GpSolidFill{
+    GpBrush brush;
 };
 
 #endif
