@@ -32,5 +32,6 @@
 #include <lmstats.h>
 #include <lmjoin.h>
 #include <lmmsg.h>
+#include <lmuse.h>
 
 #endif
