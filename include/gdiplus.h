@@ -34,6 +34,7 @@ namespace Gdiplus
 #include "gdipluspixelformats.h"
 #include "gdiplusmetaheader.h"
 #include "gdiplusimaging.h"
+#include "gdipluscolormatrix.h"
 #include "gdiplusgpstubs.h"
 
     namespace DllExports
@@ -52,6 +53,7 @@ namespace Gdiplus
 #include "gdipluspixelformats.h"
 #include "gdiplusmetaheader.h"
 #include "gdiplusimaging.h"
+#include "gdipluscolormatrix.h"
 #include "gdiplusgpstubs.h"
 
 #include "gdiplusflat.h"
