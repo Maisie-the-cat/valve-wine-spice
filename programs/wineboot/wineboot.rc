@@ -28,3 +28,4 @@
 #include "resource.h"
 
 #include "wineboot_En.rc"
+#include "wineboot_Ko.rc"
