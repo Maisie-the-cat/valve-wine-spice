@@ -23,8 +23,17 @@
 #include "winbase.h"
 #include "wine/debug.h"
 
+#include "slpublic.h"
+#include "slerror.h"
+
 WINE_DEFAULT_DEBUG_CHANNEL(slc);
 
+DWORD WINAPI SLGetWindowsInformationDWORD(LPCWSTR lpszValueName, LPDWORD pdwValue)
+{
+    FIXME("(%s) stub\n", debugstr_w(lpszValueName) );
+
+    return SL_E_RIGHT_NOT_GRANTED;
+}
 
 /***********************************************************************
  *             DllMain   (CLUSAPI.@)
