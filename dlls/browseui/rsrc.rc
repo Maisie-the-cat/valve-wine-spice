@@ -24,6 +24,7 @@
 
 #include "version.rc"
 
+#include "rsrc_De.rc"
 #include "rsrc_En.rc"
 #include "rsrc_Es.rc"
 #include "rsrc_Fr.rc"
