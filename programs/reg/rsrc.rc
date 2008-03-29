@@ -24,4 +24,5 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
 #include "En.rc"
 #include "Nl.rc"
+#include "No.rc"
 #include "Pl.rc"
