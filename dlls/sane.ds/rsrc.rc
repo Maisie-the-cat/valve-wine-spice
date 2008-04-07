@@ -35,4 +35,5 @@
 #include "sane_No.rc"
 #include "sane_Pl.rc"
 #include "sane_Ru.rc"
+#include "sane_Si.rc"
 #include "sane_Sv.rc"
