@@ -16,5 +16,8 @@
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
  */
 
+/* @makedep: api.js */
+api.js 40 "api.js"
+
 /* @makedep: lang.js */
 lang.js 40 "lang.js"
