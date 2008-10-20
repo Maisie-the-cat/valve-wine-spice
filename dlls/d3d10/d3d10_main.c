@@ -20,12 +20,9 @@
  */
 
 #include "config.h"
-#include <stdarg.h>
+#include "wine/port.h"
 
-#include "windef.h"
-#include "winbase.h"
-#include "winuser.h"
-#include "wine/debug.h"
+#include "d3d10_private.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(d3d10);
 
