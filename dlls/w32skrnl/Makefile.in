@@ -5,12 +5,7 @@ VPATH     = @srcdir@
 MODULE    = w32skrnl.dll
 IMPORTS   = kernel32 ntdll
 
-C_SRCS = \
-	w32skernel.c \
-	w32sys.c
-
-SPEC_SRCS16 = \
-	w32sys.spec
+C_SRCS = w32skernel.c
 
 @MAKE_DLL_RULES@
 
