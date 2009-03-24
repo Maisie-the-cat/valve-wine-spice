@@ -9,12 +9,8 @@ C_SRCS = \
 	w32skernel.c \
 	w32sys.c
 
-C_SRCS16 = \
-	win32s16.c
-
 SPEC_SRCS16 = \
-	w32sys.spec \
-	win32s16.spec
+	w32sys.spec
 
 @MAKE_DLL_RULES@
 
