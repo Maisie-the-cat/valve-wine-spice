@@ -27,3 +27,4 @@
 #include "cryptdlg_Fr.rc"
 #include "cryptdlg_Ko.rc"
 #include "cryptdlg_Nl.rc"
+#include "cryptdlg_Ro.rc"
