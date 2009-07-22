@@ -23,6 +23,8 @@ import "propidl.idl";
 
 typedef ULONG DBBYTEOFFSET;
 
-#include "dbinit.idl"
 #include "dbs.idl"
+
+#include "dbccmd.idl"
 #include "dbprop.idl"
+#include "dbinit.idl"
