@@ -26,5 +26,6 @@ typedef ULONG DBBYTEOFFSET;
 #include "dbs.idl"
 
 #include "dbccmd.idl"
+#include "dbcses.idl"
 #include "dbprop.idl"
 #include "dbinit.idl"
