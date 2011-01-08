@@ -893,15 +893,20 @@ msgstr "Alapértelmezett WaveOut eszköz"
 msgid "Default MidiOut Device"
 msgstr "Alapértelmezett MidiOut eszköz"
 
-#: hhctrl.rc:27
+#: hhctrl.rc:27 notepad.rc:58
+#, fuzzy
 msgid "&Contents"
-msgstr "&Tartalom"
+msgstr ""
+"#-#-#-#-#  hu.po (Wine)  #-#-#-#-#\n"
+"&Tartalom\n"
+"#-#-#-#-#  hu.po (Wine)  #-#-#-#-#\n"
+"&Témakörök"
 
 #: hhctrl.rc:28
 msgid "I&ndex"
 msgstr "I&ndex"
 
-#: hhctrl.rc:29
+#: hhctrl.rc:29 notepad.rc:52
 msgid "&Search"
 msgstr "&Keresés"
 
@@ -2387,9 +2392,14 @@ msgstr "Ana&lóg"
 msgid "Digi&tal"
 msgstr "Digi&tális"
 
-#: clock.rc:32
+#: clock.rc:32 notepad.rc:50
+#, fuzzy
 msgid "&Font..."
-msgstr "&Betűtípus..."
+msgstr ""
+"#-#-#-#-#  hu.po (Wine)  #-#-#-#-#\n"
+"&Betűtípus...\n"
+"#-#-#-#-#  hu.po (Wine)  #-#-#-#-#\n"
+"&Font..."
 
 #: clock.rc:34
 msgid "&Without Titlebar"
@@ -3046,6 +3056,210 @@ msgstr ""
 
 #: net.rc:44
 msgid "%s      %S      %S      Open resources: %lu\n"
+msgstr ""
+
+#: notepad.rc:26
+msgid "&File"
+msgstr "&Fájl"
+
+#: notepad.rc:27
+msgid "&New\tCtrl+N"
+msgstr "Ú&j\tCtrl+N"
+
+#: notepad.rc:28
+msgid "&Open...\tCtrl+O"
+msgstr "Meg&nyitás...\tCtrl+O"
+
+#: notepad.rc:29
+msgid "&Save\tCtrl+S"
+msgstr "&Mentés\tCtrl+S"
+
+#: notepad.rc:30
+msgid "Save &as..."
+msgstr "Mentés má&sként..."
+
+#: notepad.rc:32
+msgid "&Print...\tCtrl+P"
+msgstr "Nyom&tatás...\tCtrl+P"
+
+#: notepad.rc:33
+msgid "Page Se&tup..."
+msgstr "&Oldalbeállítás..."
+
+#: notepad.rc:34
+msgid "P&rinter Setup..."
+msgstr "Nyomtató &beállítás..."
+
+#: notepad.rc:36
+msgid "E&xit"
+msgstr "&Kilépés"
+
+#: notepad.rc:38
+msgid "&Edit"
+msgstr "S&zerkesztés"
+
+#: notepad.rc:39
+msgid "&Undo\tCtrl+Z"
+msgstr "&Visszavonás\tCtrl+Z"
+
+#: notepad.rc:41
+msgid "Cu&t\tCtrl+X"
+msgstr "Kivá&gás\tCtrl+X"
+
+#: notepad.rc:42
+msgid "&Copy\tCtrl+C"
+msgstr "&Másolás\tCtrl+C"
+
+#: notepad.rc:43
+msgid "&Paste\tCtrl+V"
+msgstr "&Beillesztés\tCtrl+V"
+
+#: notepad.rc:44
+msgid "&Delete\tDel"
+msgstr "Tör&lés\tDel"
+
+#: notepad.rc:46
+msgid "Select &all\tCtrl+A"
+msgstr "&Az összes kijelölése"
+
+#: notepad.rc:47
+msgid "&Time/Date\tF5"
+msgstr "&Idő/dátum\tF5"
+
+#: notepad.rc:49
+msgid "&Wrap long lines"
+msgstr "&Hosszú sorok tördelése"
+
+#: notepad.rc:53
+msgid "&Search...\tCtrl+F"
+msgstr "&Keresés..."
+
+#: notepad.rc:54
+msgid "&Search next\tF3"
+msgstr "Köve&tkező keresése\tF3"
+
+#: notepad.rc:55
+msgid "&Replace...\tCtrl+H"
+msgstr "&Replace...\tCtrl+H"
+
+#: notepad.rc:57
+msgid "&Help"
+msgstr "&Súgó"
+
+#: notepad.rc:59
+msgid "&Search..."
+msgstr "&Keresés..."
+
+#: notepad.rc:60
+msgid "&Help on help"
+msgstr "&Használat"
+
+#: notepad.rc:62
+msgid "&About Notepad"
+msgstr "&About Notepad"
+
+#: notepad.rc:68
+msgid "&f"
+msgstr "&f"
+
+#: notepad.rc:69
+msgid "Page &p"
+msgstr "Oldalszám: &p."
+
+#: notepad.rc:71
+msgid "Notepad"
+msgstr "Jegyzettömb"
+
+#: notepad.rc:72
+msgid "ERROR"
+msgstr "HIBA"
+
+#: notepad.rc:73
+msgid "WARNING"
+msgstr "FIGYELMEZTETÉS"
+
+#: notepad.rc:74
+msgid "Information"
+msgstr "Információ"
+
+#: notepad.rc:76
+msgid "Untitled"
+msgstr "(névtelen)"
+
+#: notepad.rc:78
+msgid "All files (*.*)"
+msgstr "Minden fájl (*.*)"
+
+#: notepad.rc:79
+msgid "Text files (*.txt)"
+msgstr "Szövegfájlok (*.txt)"
+
+#: notepad.rc:82
+msgid ""
+"File '%s' is too large for notepad.\n"
+"Please use a different editor."
+msgstr ""
+"'%s' fájl túl nagy méretű.\n"
+" Kérem használjon másik szövegszerkesztő programot."
+
+#: notepad.rc:84
+msgid ""
+"You didn't enter any text.\n"
+"Please type something and try again"
+msgstr ""
+"A szöveg nem tartalmaz karaktert! \n"
+"Kérem gépeljen be néhány karaktert és próbálja újra!"
+
+#: notepad.rc:86
+msgid ""
+"File '%s' does not exist.\n"
+"\n"
+"Do you want to create a new file?"
+msgstr ""
+"A megadott '%s'\n"
+"fájl nem létezik!\n"
+"\n"
+" Kíván létrehozni új fájlt?"
+
+#: notepad.rc:88
+msgid ""
+"File '%s' has been modified.\n"
+"\n"
+"Would you like to save the changes?"
+msgstr ""
+"'%s' fájl\n"
+"módosult\n"
+"\n"
+" Szeretné menteni a változásokat?"
+
+#: notepad.rc:89
+msgid "'%s' could not be found."
+msgstr "'%s' nem található!"
+
+#: notepad.rc:91
+msgid ""
+"Not enough memory to complete this task.\n"
+"Close one or more applications to increase the amount of free memory."
+msgstr ""
+"Nincs elegendő szabad memória!\n"
+"Zárjon be néhány alkalmazást, ezzel növelve a szabad memória méretét!"
+
+#: notepad.rc:93
+msgid "Unicode (UTF-16)"
+msgstr ""
+
+#: notepad.rc:94
+msgid "Unicode (UTF-16 big-endian)"
+msgstr ""
+
+#: notepad.rc:101
+msgid ""
+"%s\n"
+"This file contains Unicode characters which will be lost if\n"
+"you save this file in the %s encoding.\n"
+"To keep these characters, click Cancel, and then select\n"
+"one of the Unicode options in the Encoding drop down list.\n"
+"Continue?"
 msgstr ""
 
 #: reg.rc:27
