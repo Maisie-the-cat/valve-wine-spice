@@ -22,3 +22,11 @@ static inline dibdrv_physdev *get_dibdrv_pdev( PHYSDEV dev )
 {
     return (dibdrv_physdev *)dev;
 }
+
+typedef struct primitive_funcs
+{
+    DWORD (* colorref_to_pixel)(const dib_info *dib, COLORREF color);
+} primitive_funcs;
+
+extern const primitive_funcs funcs_8888 DECLSPEC_HIDDEN;
+extern const primitive_funcs funcs_null DECLSPEC_HIDDEN;
