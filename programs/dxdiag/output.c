@@ -48,7 +48,7 @@ const WCHAR *get_output_extension(enum output_type type)
     return output_backends[type - 1].filename_ext;
 }
 
-BOOL output_dxdiag_information(const WCHAR *filename, enum output_type type)
+BOOL output_dxdiag_information(struct dxdiag_information *dxdiag_info, const WCHAR *filename, enum output_type type)
 {
     WINE_FIXME("File information output is not implemented\n");
     return FALSE;
