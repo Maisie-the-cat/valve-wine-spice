@@ -23,6 +23,10 @@ typedef struct {
 
     BOOL parse_complete;
     HRESULT hres;
+
+    int last_token;
+    unsigned last_nl;
 } parser_ctx_t;
 
-HRESULT parse_script(parser_ctx_t*,const WCHAR*);
+HRESULT parse_script(parser_ctx_t*,const WCHAR*) DECLSPEC_HIDDEN;
+int parser_lex(void*,parser_ctx_t*) DECLSPEC_HIDDEN;
