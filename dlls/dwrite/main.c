@@ -23,6 +23,12 @@
 #include "windef.h"
 #include "winbase.h"
 
+#include "dwrite.h"
+
+#include "wine/debug.h"
+
+WINE_DEFAULT_DEBUG_CHANNEL(dwrite);
+
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD reason, LPVOID reserved)
 {
     switch (reason)
@@ -34,4 +40,10 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD reason, LPVOID reserved)
         break;
     }
     return TRUE;
+}
+
+HRESULT WINAPI DWriteCreateFactory(DWRITE_FACTORY_TYPE type, REFIID riid, IUnknown **factory)
+{
+    FIXME("(%d, %s, %p): stub\n", type, debugstr_guid(riid), factory);
+    return E_NOTIMPL;
 }
