@@ -28,3 +28,6 @@
     - (void) transformProcessToForeground;
 
 @end
+
+void OnMainThread(dispatch_block_t block);
+void OnMainThreadAsync(dispatch_block_t block);
