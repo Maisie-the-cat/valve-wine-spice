@@ -26,9 +26,19 @@
 #define ERR(...) do { if (macdrv_err_on) LogError(__func__, __VA_ARGS__); } while (false)
 
 
+@class WineEventQueue;
+
+
 @interface WineApplication : NSApplication <NSApplicationDelegate>
+{
+    NSMutableArray* eventQueues;
+    NSLock*         eventQueuesLock;
+}
 
     - (void) transformProcessToForeground;
+
+    - (BOOL) registerEventQueue:(WineEventQueue*)queue;
+    - (void) unregisterEventQueue:(WineEventQueue*)queue;
 
 @end
 
