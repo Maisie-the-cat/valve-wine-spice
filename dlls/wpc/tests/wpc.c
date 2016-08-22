@@ -30,9 +30,9 @@ static void test_wpc(void)
 
     hres = CoCreateInstance(&CLSID_WindowsParentalControls, NULL, CLSCTX_INPROC_SERVER, &IID_IWindowsParentalControls, (void**)&wpc);
     if(hres == REGDB_E_CLASSNOTREG)
-        todo_wine win_skip("CLSID_WindowsParentalControls not registered\n");
+        win_skip("CLSID_WindowsParentalControls not registered\n");
     else
-        ok(hres == S_OK, "Could not create CLSID_WindowsParentalControls instance: %08x\n", hres);
+        todo_wine ok(hres == S_OK, "Could not create CLSID_WindowsParentalControls instance: %08x\n", hres);
     if(FAILED(hres))
         return;
 
