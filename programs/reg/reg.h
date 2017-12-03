@@ -33,4 +33,7 @@ HKEY path_get_rootkey(const WCHAR *path);
 /* import.c */
 int reg_import(const WCHAR *filename);
 
+/* export.c */
+int reg_export(int argc, WCHAR *argv[]);
+
 #endif /* __REG_H__ */
