@@ -32,4 +32,28 @@
 
 #define WSD_MAX_TEXT_LENGTH    8192
 
+/* discovery.c */
+
+struct notificationSink
+{
+    struct list entry;
+    IWSDiscoveryPublisherNotify *notificationSink;
+};
+
+typedef struct IWSDiscoveryPublisherImpl {
+    IWSDiscoveryPublisher IWSDiscoveryPublisher_iface;
+    LONG                  ref;
+    IWSDXMLContext        *xmlContext;
+    DWORD                 addressFamily;
+    struct list           notificationSinks;
+    BOOL                  publisherStarted;
+} IWSDiscoveryPublisherImpl;
+
+/* soap.c */
+
+HRESULT send_hello_message(IWSDiscoveryPublisherImpl *impl, LPCWSTR id, ULONGLONG metadata_ver, ULONGLONG instance_id,
+    ULONGLONG msg_num, LPCWSTR session_id, const WSD_NAME_LIST *types_list, const WSD_URI_LIST *scopes_list,
+    const WSD_URI_LIST *xaddrs_list, const WSDXML_ELEMENT *hdr_any, const WSDXML_ELEMENT *ref_param_any,
+    const WSDXML_ELEMENT *endpoint_ref_any, const WSDXML_ELEMENT *any);
+
 #endif
