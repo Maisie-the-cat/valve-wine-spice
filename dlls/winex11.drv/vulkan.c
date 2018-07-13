@@ -17,6 +17,9 @@
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
  */
 
+/* NOTE: If making changes here, consider whether they should be reflected in
+ * the other drivers. */
+
 #include "config.h"
 #include "wine/port.h"
 
