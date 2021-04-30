@@ -24,14 +24,6 @@
 #include "winbase.h"
 
 /***********************************************************************
- *		DllCanUnloadNow (COMCAT.@)
- */
-HRESULT WINAPI DllCanUnloadNow(void)
-{
-    return S_FALSE;
-}
-
-/***********************************************************************
  *		DllRegisterServer (COMCAT.@)
  */
 HRESULT WINAPI DllRegisterServer(void)
