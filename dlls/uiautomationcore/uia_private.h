@@ -17,5 +17,6 @@
  */
 
 #include "uiautomation.h"
+#include "oleacc.h"
 
 HRESULT create_uia_iface(IUIAutomation **) DECLSPEC_HIDDEN;
