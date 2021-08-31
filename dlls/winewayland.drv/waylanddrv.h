@@ -25,6 +25,20 @@
 # error You must include config.h to use this header
 #endif
 
+#include <wayland-client.h>
+
 #include "unixlib.h"
+
+/**********************************************************************
+ *          Globals
+ */
+
+extern struct wl_display *process_wl_display DECLSPEC_HIDDEN;
+
+/**********************************************************************
+ *          Wayland initialization
+ */
+
+BOOL wayland_process_init(void) DECLSPEC_HIDDEN;
 
 #endif /* __WINE_WAYLANDDRV_H */
