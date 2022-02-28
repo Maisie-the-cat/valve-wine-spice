@@ -32,6 +32,7 @@ import "windows.foundation.idl";
 import "windows.devices.haptics.idl";
 import "windows.gaming.input.forcefeedback.idl";
 import "windows.system.idl";
+import "windows.devices.power.idl";
 
 #define DO_NO_IMPORTS
 #include "windows.gaming.input.idl"
