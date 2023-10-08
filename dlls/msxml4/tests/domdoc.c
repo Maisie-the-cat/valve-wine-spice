@@ -62,7 +62,7 @@ static void free_bstrs(void)
     alloced_bstrs_count = 0;
 }
 
-/* see dlls/msxml3/tests/domdoc.c */
+/* see dlls/msxml[36]/tests/domdoc.c */
 static void test_namespaces_as_attributes(void)
 {
     struct test
