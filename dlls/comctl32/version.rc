@@ -24,6 +24,3 @@
 #define WINE_FILEVERSION 5,81,4704,1100
 
 #include "wine/wine_common_ver.rc"
-
-/* @makedep: comctl32.manifest */
-WINE_MANIFEST RT_MANIFEST comctl32.manifest
